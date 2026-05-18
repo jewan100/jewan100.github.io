@@ -567,11 +567,32 @@ img {
 }
 
 .footer {
-  margin-top: 42px;
+  margin-top: 64px;
   padding-top: 24px;
-  border-top: 1px solid rgba(24, 34, 48, 0.08);
+  border-top: 0.5px solid var(--line);
   color: var(--muted);
-  font-size: 0.94rem;
+  font-family: var(--font-mono);
+  font-size: var(--size-meta);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer a {
+  color: var(--ink);
+  border-bottom: 0.5px solid var(--line-strong);
+  transition: border-color 0.18s ease;
+}
+
+.footer a:hover {
+  border-color: var(--ink);
 }
 
 @media (max-width: 960px) {
