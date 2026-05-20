@@ -53,8 +53,32 @@ body {
     radial-gradient(circle at top left, rgba(15, 118, 110, 0.08), transparent 30%),
     radial-gradient(circle at top right, rgba(154, 52, 18, 0.08), transparent 26%),
     linear-gradient(180deg, #fbf7f1 0%, #f2eadf 100%);
-  font-family: "Pretendard Variable", "Pretendard", "SUIT Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "ss06", "ss07";
   line-height: 1.65;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.018em;
+  font-feature-settings: "ss06", "ss07";
+}
+
+h1 {
+  font-weight: 700;
+  line-height: 1.16;
+}
+
+h2 {
+  font-weight: 600;
+  line-height: 1.22;
+}
+
+code, pre, kbd, samp {
+  font-family: var(--font-mono);
 }
 
 a {
