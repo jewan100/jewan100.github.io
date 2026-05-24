@@ -3,209 +3,388 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>InkCat — 인디 모바일 앱·서비스</title>
-  <meta name="description" content="InkCat은 한국에서 출발한 1인 인디 사업체로, 모바일 앱과 웹 서비스를 만들어 글로벌 사용자에게 제공합니다." />
-  <link rel="stylesheet" href="/study/assets/study.css" />
+  <title>InkCat</title>
+  <meta name="description" content="InkCat (잉크캣) — 사업체 정보." />
+  <meta property="og:title" content="InkCat" />
+  <meta property="og:description" content="InkCat (잉크캣) — 사업체 정보." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
-    .inkcat-hero {
-      padding: 72px 0 56px;
+    :root {
+      --bg: #faf8f3;
+      --ink: #161620;
+      --muted: #6d6a78;
+      --line: rgba(22, 22, 32, 0.12);
+      --line-strong: rgba(22, 22, 32, 0.32);
+      --max-w: 720px;
     }
-    .inkcat-hero .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-strong);
-      font-weight: 600;
-      font-size: 13px;
-      letter-spacing: 0.4px;
-    }
-    .inkcat-hero h1 {
-      margin: 18px 0 18px;
-      font-size: clamp(34px, 4.6vw, 56px);
-      line-height: 1.15;
-      letter-spacing: -0.5px;
-    }
-    .inkcat-hero .lede {
-      max-width: 640px;
-      color: var(--muted);
-      font-size: 17px;
-    }
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-top: 32px;
-    }
-    .info-card {
-      background: var(--paper-strong);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 22px 24px;
-      box-shadow: var(--shadow);
-    }
-    .info-card h3 {
-      margin: 0 0 6px;
-      font-size: 13px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .info-card p {
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
       margin: 0;
-      font-size: 17px;
-      font-weight: 600;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-feature-settings: "ss06", "ss07";
+      font-size: 16px;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(calc(100% - 48px), var(--max-w));
+      margin: 0 auto;
+      padding: 56px 0 72px;
+    }
+
+    /* ---- top nav ------------------------------------------------- */
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 28px;
+      border-bottom: 0.5px solid var(--line);
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .top .brand {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .top .nav {
+      display: flex;
+      gap: 24px;
+      color: var(--muted);
+    }
+
+    .top .nav a {
+      transition: color 0.18s ease;
+    }
+
+    .top .nav a:hover {
       color: var(--ink);
     }
-    .info-card .mono {
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-      letter-spacing: 0.5px;
+
+    /* ---- masthead ------------------------------------------------ */
+    .mast {
+      padding: 96px 0 56px;
     }
-    .product-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      margin-top: 32px;
-    }
-    .product-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      padding: 28px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .product-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-    }
-    .product-card .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--secondary-soft);
-      color: var(--secondary);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-    }
-    .product-card h3 {
-      margin: 12px 0 8px;
-      font-size: 22px;
-    }
-    .product-card p {
-      margin: 0 0 16px;
+
+    .mast .meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
       color: var(--muted);
-      font-size: 15px;
+      margin-bottom: 28px;
     }
-    .product-card a {
-      color: var(--accent-strong);
-      font-weight: 600;
-      font-size: 14px;
+
+    .mast .meta::after {
+      content: "";
+      flex: 1;
+      height: 0.5px;
+      background: var(--line);
     }
-    .section-title {
-      margin: 56px 0 8px;
-      font-size: 13px;
-      letter-spacing: 1.4px;
+
+    .mast .name {
+      font-family: "Fraunces", "Pretendard Variable", serif;
+      font-optical-sizing: auto;
+      font-weight: 400;
+      font-variation-settings: "opsz" 144, "SOFT" 100;
+      font-size: clamp(80px, 14vw, 168px);
+      line-height: 0.9;
+      letter-spacing: -0.045em;
+      margin: 0;
+    }
+
+    .mast .ko {
+      margin-top: 14px;
+      font-size: 17px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* ---- section ------------------------------------------------- */
+    .section {
+      padding: 64px 0 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .section-head .num {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .section-head::after {
+      content: "";
+      flex: 1;
+      height: 0.5px;
+      background: var(--line);
+    }
+
+    /* ---- info dl ------------------------------------------------- */
+    .info {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      column-gap: 24px;
+      row-gap: 0;
+      margin: 0;
+    }
+
+    .info dt {
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 18px 0;
+      border-top: 0.5px solid var(--line);
+    }
+
+    .info dd {
+      margin: 0;
+      padding: 18px 0;
+      border-top: 0.5px solid var(--line);
+      font-size: 16.5px;
+      color: var(--ink);
+    }
+
+    .info dd.mono {
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 15.5px;
+      letter-spacing: 0.04em;
+    }
+
+    .info dd a {
+      border-bottom: 0.5px solid var(--line-strong);
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .info dd a:hover {
+      border-color: var(--ink);
+    }
+
+    .info-end {
+      border-bottom: 0.5px solid var(--line);
+      height: 0;
+    }
+
+    /* ---- releases ------------------------------------------------ */
+    .release {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      gap: 24px;
+      padding: 22px 0;
+      border-top: 0.5px solid var(--line);
+    }
+
+    .release:last-child {
+      border-bottom: 0.5px solid var(--line);
+    }
+
+    .release .name {
+      font-family: "Fraunces", "Pretendard Variable", serif;
+      font-weight: 500;
+      font-size: 26px;
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+    }
+
+    .release .stage {
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
     }
-    .footer-info {
-      margin-top: 64px;
-      padding-top: 28px;
-      border-top: 1px solid var(--line);
+
+    .release.dim .name,
+    .release.dim .stage {
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
     }
-    .footer-info a {
-      color: var(--accent-strong);
+
+    /* ---- foot ---------------------------------------------------- */
+    .foot {
+      margin-top: 96px;
+      padding-top: 28px;
+      border-top: 0.5px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .foot a {
+      transition: color 0.18s ease;
+    }
+
+    .foot a:hover {
+      color: var(--ink);
+    }
+
+    /* ---- entry --------------------------------------------------- */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .top, .mast, .section, .foot {
+      animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .top  { animation-delay: 0s; }
+    .mast { animation-delay: 0.08s; }
+    .section:nth-of-type(1) { animation-delay: 0.18s; }
+    .section:nth-of-type(2) { animation-delay: 0.26s; }
+    .section:nth-of-type(3) { animation-delay: 0.34s; }
+    .foot { animation-delay: 0.44s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .top, .mast, .section, .foot { animation: none; }
+    }
+
+    /* ---- responsive --------------------------------------------- */
+    @media (max-width: 600px) {
+      .shell { padding: 32px 0 48px; }
+      .mast  { padding: 56px 0 32px; }
+      .mast .name {
+        font-size: clamp(64px, 18vw, 96px);
+        letter-spacing: -0.04em;
+      }
+      .section { padding-top: 48px; }
+      .info {
+        grid-template-columns: 1fr;
+      }
+      .info dt {
+        padding: 18px 0 4px;
+      }
+      .info dd {
+        padding: 0 0 18px;
+        border-top: none;
+      }
+      .info dd + dt {
+        border-top: 0.5px solid var(--line);
+        margin-top: 0;
+      }
+      .release {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .top {
+        font-size: 11px;
+      }
+      .top .nav { gap: 16px; }
     }
   </style>
 </head>
 <body>
-  <header class="site-nav">
-    <div class="site-nav-inner">
-      <a class="brand" href="/inkcat/">
-        <span class="brand-mark">I</span>
-        <span>InkCat</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a class="nav-link" href="#products">Products</a>
-        <a class="nav-link" href="#company">Company</a>
-        <a class="nav-link" href="/privacy/">Privacy</a>
-        <a class="nav-link" href="mailto:jewan@mentat.so">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <main class="shell">
 
-  <main class="site-shell">
-    <section class="inkcat-hero">
-      <div class="eyebrow">InkCat · 잉크캣 · Indie Studio</div>
-      <h1>모바일 앱으로<br />매일의 작은 마찰을 줄이다.</h1>
-      <p class="lede">
-        InkCat은 한국에서 출발한 1인 인디 사업체입니다. 우편번호·일정·도구처럼
-        매일 마주치는 작은 일을 단순한 모바일 앱으로 다듬어 글로벌 사용자에게 제공합니다.
-        모든 제품은 광고로 무료 운영하거나, 광고 없는 선택지를 함께 둡니다.
-      </p>
+    <header class="top">
+      <div class="brand">InkCat — 잉크캣</div>
+      <nav class="nav" aria-label="Primary">
+        <a href="/privacy/">Privacy</a>
+        <a href="https://github.com/jewan-apps">GitHub</a>
+        <a href="mailto:hawaii1468@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <section class="mast">
+      <div class="meta">Sole Proprietorship · Republic of Korea · Est. 2026</div>
+      <h1 class="name">InkCat</h1>
+      <div class="ko">잉크캣</div>
     </section>
 
-    <h2 class="section-title" id="products">Products</h2>
-    <div class="product-row">
-      <article class="product-card">
-        <span class="badge">v1 · 출시 예정</span>
-        <h3>ZipKR — 한국 우편번호 검색</h3>
-        <p>
-          한국 어디든 도로명·지번·건물명·우편번호 어떤 입력이든 한 줄로 검색합니다.
-          외국인 사용자를 위한 영문 POI 검색(Gangnam Station, Lotte World Tower)도 지원합니다.
-        </p>
-        <a href="/privacy/zipkr/">Privacy Policy →</a>
-      </article>
-      <article class="product-card" style="opacity: 0.65;">
-        <span class="badge">Coming Soon</span>
-        <h3>다음 제품을 준비 중입니다</h3>
-        <p>
-          글로벌 사용자에게도 유용한 범용 도구 카테고리를 검토 중입니다.
-          출시는 InkCat 사이트와 Google Play에서 안내됩니다.
-        </p>
-      </article>
-    </div>
+    <section class="section">
+      <div class="section-head"><span class="num">01</span> Business Information</div>
+      <dl class="info">
+        <dt>Trade Name</dt>
+        <dd>InkCat · 잉크캣</dd>
 
-    <h2 class="section-title" id="company">Company</h2>
-    <div class="info-grid">
-      <div class="info-card">
-        <h3>상호 / Trade Name</h3>
-        <p>InkCat <span style="color: var(--muted); font-weight: 500;">· 잉크캣</span></p>
-      </div>
-      <div class="info-card">
-        <h3>사업 형태</h3>
-        <p>개인사업자 · Sole Proprietorship</p>
-      </div>
-      <div class="info-card">
-        <h3>사업자 등록번호</h3>
-        <p class="mono">414-70-00648</p>
-      </div>
-      <div class="info-card">
-        <h3>주업종</h3>
-        <p>응용 소프트웨어 개발 및 공급업</p>
-      </div>
-      <div class="info-card">
-        <h3>본거지</h3>
-        <p>Republic of Korea · 대한민국</p>
-      </div>
-      <div class="info-card">
-        <h3>Contact</h3>
-        <p><a href="mailto:jewan@mentat.so" style="color: var(--accent-strong);">jewan@mentat.so</a></p>
-      </div>
-    </div>
+        <dt>Entity Type</dt>
+        <dd>Sole Proprietorship (개인사업자)</dd>
 
-    <div class="footer-info">
-      InkCat은 모든 제품의 데이터 처리 정책을 <a href="/privacy/">privacy 페이지</a>에 공개합니다.
-      앱·서비스 관련 문의·피드백은 <a href="mailto:jewan@mentat.so">jewan@mentat.so</a>로 보내주세요.
-      <br />
-      © 2026 InkCat. All rights reserved.
-    </div>
+        <dt>Registration No.</dt>
+        <dd class="mono">414-70-00648</dd>
+
+        <dt>Industry Classification</dt>
+        <dd>응용 소프트웨어 개발 및 공급업 · KSIC 58222</dd>
+
+        <dt>Jurisdiction</dt>
+        <dd>Republic of Korea</dd>
+
+        <dt>Contact</dt>
+        <dd><a href="mailto:hawaii1468@gmail.com">hawaii1468@gmail.com</a></dd>
+      </dl>
+      <div class="info-end"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="num">02</span> Releases</div>
+
+      <article class="release">
+        <div class="name">ZipKR</div>
+        <div class="stage">v1 · forthcoming</div>
+      </article>
+
+      <article class="release dim">
+        <div class="name">— · in development</div>
+        <div class="stage">2026</div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="num">03</span> Policies</div>
+      <dl class="info">
+        <dt>Privacy</dt>
+        <dd><a href="/privacy/">/privacy</a></dd>
+
+        <dt>ZipKR Privacy</dt>
+        <dd><a href="/privacy/zipkr/">/privacy/zipkr</a></dd>
+      </dl>
+      <div class="info-end"></div>
+    </section>
+
+    <footer class="foot">
+      <div>© 2026 InkCat</div>
+      <div><a href="mailto:hawaii1468@gmail.com">hawaii1468@gmail.com</a></div>
+    </footer>
+
   </main>
 </body>
 </html>
