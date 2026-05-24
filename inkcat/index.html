@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InkCat — 인디 모바일 앱·서비스</title>
+  <meta name="description" content="InkCat은 한국에서 출발한 1인 인디 사업체로, 모바일 앱과 웹 서비스를 만들어 글로벌 사용자에게 제공합니다." />
+  <link rel="stylesheet" href="/study/assets/study.css" />
+  <style>
+    .inkcat-hero {
+      padding: 72px 0 56px;
+    }
+    .inkcat-hero .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+    }
+    .inkcat-hero h1 {
+      margin: 18px 0 18px;
+      font-size: clamp(34px, 4.6vw, 56px);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+    .inkcat-hero .lede {
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .info-card {
+      background: var(--paper-strong);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .info-card p {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .info-card .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      letter-spacing: 0.5px;
+    }
+    .product-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .product-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .product-card .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+    .product-card h3 {
+      margin: 12px 0 8px;
+      font-size: 22px;
+    }
+    .product-card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .product-card a {
+      color: var(--accent-strong);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .section-title {
+      margin: 56px 0 8px;
+      font-size: 13px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .footer-info {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .footer-info a {
+      color: var(--accent-strong);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a class="brand" href="/inkcat/">
+        <span class="brand-mark">I</span>
+        <span>InkCat</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="#products">Products</a>
+        <a class="nav-link" href="#company">Company</a>
+        <a class="nav-link" href="/privacy/">Privacy</a>
+        <a class="nav-link" href="mailto:jewan@mentat.so">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-shell">
+    <section class="inkcat-hero">
+      <div class="eyebrow">InkCat · 잉크캣 · Indie Studio</div>
+      <h1>모바일 앱으로<br />매일의 작은 마찰을 줄이다.</h1>
+      <p class="lede">
+        InkCat은 한국에서 출발한 1인 인디 사업체입니다. 우편번호·일정·도구처럼
+        매일 마주치는 작은 일을 단순한 모바일 앱으로 다듬어 글로벌 사용자에게 제공합니다.
+        모든 제품은 광고로 무료 운영하거나, 광고 없는 선택지를 함께 둡니다.
+      </p>
+    </section>
+
+    <h2 class="section-title" id="products">Products</h2>
+    <div class="product-row">
+      <article class="product-card">
+        <span class="badge">v1 · 출시 예정</span>
+        <h3>ZipKR — 한국 우편번호 검색</h3>
+        <p>
+          한국 어디든 도로명·지번·건물명·우편번호 어떤 입력이든 한 줄로 검색합니다.
+          외국인 사용자를 위한 영문 POI 검색(Gangnam Station, Lotte World Tower)도 지원합니다.
+        </p>
+        <a href="/privacy/zipkr/">Privacy Policy →</a>
+      </article>
+      <article class="product-card" style="opacity: 0.65;">
+        <span class="badge">Coming Soon</span>
+        <h3>다음 제품을 준비 중입니다</h3>
+        <p>
+          글로벌 사용자에게도 유용한 범용 도구 카테고리를 검토 중입니다.
+          출시는 InkCat 사이트와 Google Play에서 안내됩니다.
+        </p>
+      </article>
+    </div>
+
+    <h2 class="section-title" id="company">Company</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>상호 / Trade Name</h3>
+        <p>InkCat <span style="color: var(--muted); font-weight: 500;">· 잉크캣</span></p>
+      </div>
+      <div class="info-card">
+        <h3>사업 형태</h3>
+        <p>개인사업자 · Sole Proprietorship</p>
+      </div>
+      <div class="info-card">
+        <h3>사업자 등록번호</h3>
+        <p class="mono">414-70-00648</p>
+      </div>
+      <div class="info-card">
+        <h3>주업종</h3>
+        <p>응용 소프트웨어 개발 및 공급업</p>
+      </div>
+      <div class="info-card">
+        <h3>본거지</h3>
+        <p>Republic of Korea · 대한민국</p>
+      </div>
+      <div class="info-card">
+        <h3>Contact</h3>
+        <p><a href="mailto:jewan@mentat.so" style="color: var(--accent-strong);">jewan@mentat.so</a></p>
+      </div>
+    </div>
+
+    <div class="footer-info">
+      InkCat은 모든 제품의 데이터 처리 정책을 <a href="/privacy/">privacy 페이지</a>에 공개합니다.
+      앱·서비스 관련 문의·피드백은 <a href="mailto:jewan@mentat.so">jewan@mentat.so</a>로 보내주세요.
+      <br />
+      © 2026 InkCat. All rights reserved.
+    </div>
+  </main>
+</body>
+</html>
