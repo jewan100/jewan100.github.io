@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mockup 1 · The Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --paper: #f7f3ed;
+      --ink: #14110d;
+      --muted: #5d564a;
+      --red: #8b1a1a;
+      --line: rgba(20,17,13,0.22);
+      --line-soft: rgba(20,17,13,0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Crimson Pro", "Pretendard Variable", Georgia, serif;
+      font-size: 17px;
+      line-height: 1.7;
+      letter-spacing: -0.005em;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(20,17,13,0.025), transparent 60%),
+        radial-gradient(circle at 80% 70%, rgba(20,17,13,0.02), transparent 50%);
+    }
+    a { color: inherit; }
+
+    .badge {
+      position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+      font-family: "Crimson Pro", serif; font-style: italic;
+      font-size: 12px; letter-spacing: 0.04em;
+      color: var(--ink); background: var(--paper); padding: 5px 14px;
+      border: 1px solid var(--line); border-radius: 999px;
+      z-index: 100;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 32px 64px;
+    }
+
+    /* ---- masthead ---- */
+    .masthead {
+      text-align: center;
+      border-top: 4px double var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 22px 0 16px;
+      margin-bottom: 8px;
+    }
+    .masthead .preline {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .masthead .nameplate {
+      font-family: "Playfair Display", serif;
+      font-weight: 900;
+      font-size: clamp(64px, 11vw, 132px);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      margin: 10px 0 6px;
+    }
+    .masthead .nameplate .sub {
+      font-weight: 400;
+      font-style: italic;
+      font-size: 0.32em;
+      letter-spacing: 0.01em;
+      vertical-align: 0.4em;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+    .dateline {
+      display: flex; justify-content: space-between;
+      padding: 10px 0;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      font-family: "Playfair Display", serif;
+      font-size: 11.5px; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .dateline span:nth-child(2) { font-style: italic; text-transform: none; letter-spacing: 0.04em; color: var(--muted); }
+
+    /* ---- lead story ---- */
+    .lead {
+      text-align: center;
+      padding: 56px 0 36px;
+    }
+    .lead .kicker {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      color: var(--red);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .lead h1 {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: clamp(36px, 5.4vw, 64px);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+    }
+    .standfirst {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 21px;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* ---- columns ---- */
+    .body-cols {
+      column-count: 2;
+      column-gap: 36px;
+      column-rule: 0.5px solid var(--line-soft);
+      max-width: 880px;
+      margin: 48px auto 0;
+      font-size: 17.5px;
+      line-height: 1.75;
+      text-align: justify;
+      hyphens: auto;
+    }
+    .body-cols p { margin: 0 0 18px; }
+    .body-cols p:first-child::first-letter {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 64px;
+      float: left;
+      line-height: 0.82;
+      margin: 8px 8px 0 0;
+      color: var(--ink);
+    }
+
+    /* ---- articles section ---- */
+    .section-rule {
+      max-width: 880px;
+      margin: 64px auto 32px;
+      text-align: center;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      position: relative;
+    }
+    .section-rule::before,
+    .section-rule::after {
+      content: "";
+      position: absolute; top: 50%;
+      width: 22%; height: 1px; background: var(--line);
+    }
+    .section-rule::before { left: 0; }
+    .section-rule::after { right: 0; }
+
+    .articles {
+      max-width: 880px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 32px;
+    }
+    .vrule { background: var(--line); }
+    .art .kicker {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      color: var(--red);
+      text-transform: uppercase;
+    }
+    .art h3 {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1.16;
+      letter-spacing: -0.012em;
+      margin: 6px 0 10px;
+    }
+    .art p { margin: 0 0 12px; font-size: 16px; line-height: 1.62; }
+    .art .meta {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ---- footer ---- */
+    .colophon {
+      border-top: 4px double var(--ink);
+      margin-top: 80px;
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+    .colophon a { color: var(--ink); border-bottom: 0.5px solid var(--line); }
+
+    @media (max-width: 720px) {
+      .container { padding: 28px 18px 48px; }
+      .body-cols { column-count: 1; column-rule: none; }
+      .articles { grid-template-columns: 1fr; gap: 24px; }
+      .vrule { display: none; }
+      .dateline { flex-wrap: wrap; gap: 8px; justify-content: center; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="badge">Mockup 1 · The Edition</div>
+  <main class="container">
+
+    <header class="masthead">
+      <div class="preline">All the studies that are fit to publish</div>
+      <h1 class="nameplate">JEWAN<span class="sub">notes</span></h1>
+      <div class="dateline">
+        <span>Vol. I · No. 1</span>
+        <span>Sunday · 24 May 2026 · Seoul</span>
+        <span>jewan100.github.io</span>
+      </div>
+    </header>
+
+    <section class="lead">
+      <div class="kicker">Editor's Letter</div>
+      <h1>공부한 흔적을, 글로 남기는 공간.</h1>
+      <p class="standfirst">
+        실시간 메모는 따로 두고, 공개하는 글은 구조를 다시 잡아 올립니다.
+        현재 Android(zipkr)와 Backend 두 축으로 정리합니다.
+      </p>
+    </section>
+
+    <div class="body-cols">
+      <p>jewan은 1인 인디 개발자로 매일 마주치는 작은 마찰을 단순한 모바일 앱으로 다듬어 글로벌 사용자에게 제공합니다. 본 사이트는 그 학습의 흔적과 운영 가능한 백엔드 기준, 그리고 출시 중인 앱들의 정책을 한 곳에 모은 공개용 정적 사이트입니다.</p>
+      <p>모든 글은 실시간 메모 단계에서 다듬어진 뒤 공개됩니다. zipkr 안드로이드 학습 팩은 앱 진입점부터 빌드·운영까지 한 프로젝트를 끝까지 분해해 보는 자료이며, 백엔드 학습 로드맵은 AI로 빠르게 만든 백엔드가 운영에서 흔들리기 시작할 때 무엇을 먼저 공부해야 할지 정리합니다.</p>
+    </div>
+
+    <div class="section-rule">Published Notes</div>
+
+    <section class="articles">
+      <article class="art">
+        <div class="kicker">Android · Study Pack</div>
+        <h3>zipkr — 안드로이드를 끝까지 해부하기</h3>
+        <p>앱 진입점부터 Compose, ViewModel, Repository, Hilt, WebView, 빌드·운영까지 프로젝트 하나를 분해해서 배우는 학습 팩.</p>
+        <div class="meta">Compact PDF, 51p · 2026-05-06</div>
+      </article>
+      <div class="vrule"></div>
+      <article class="art">
+        <div class="kicker">Backend · Essay</div>
+        <h3>AI로 빠르게 만든 백엔드가 흔들릴 때</h3>
+        <p>트랜잭션, SQL, 외부 I/O, 파일 처리, 비동기, Redis, 관측성. 운영 가능한 백엔드 기준의 짧은 정리.</p>
+        <div class="meta">Essay · 2026-05-12</div>
+      </article>
+    </section>
+
+    <footer class="colophon">
+      <span>© MMXXVI · Jewan Notes · All rights reserved</span>
+      <span>Set in Playfair Display &amp; Crimson Pro</span>
+      <a href="https://github.com/jewan100">github.com/jewan100</a>
+    </footer>
+
+  </main>
+</body>
+</html>

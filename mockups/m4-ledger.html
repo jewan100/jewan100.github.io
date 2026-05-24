@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mockup 4 · The Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --ink: #1a1a1a;
+      --muted: #6a6258;
+      --line: #1a1a1a;
+      --line-soft: rgba(26,26,26,0.22);
+      --dash: rgba(26,26,26,0.32);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      background-image: linear-gradient(rgba(26,26,26,0.025) 1px, transparent 1px);
+      background-size: 100% 28px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .badge {
+      position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+      font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--bg); background: var(--ink);
+      padding: 5px 12px; border-radius: 999px;
+      z-index: 100;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; }
+
+    /* ---- title block ---- */
+    .title-frame {
+      border: 1px solid var(--line);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .title-frame .name {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+    }
+    .title-frame .ver {
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---- preamble ---- */
+    .preamble {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      margin-bottom: 32px;
+      font-size: 14px;
+    }
+    .preamble .label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .preamble p { margin: 0; line-height: 1.7; }
+
+    /* ---- section ---- */
+    .section { margin-bottom: 36px; }
+    .section-head {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 16px;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .section-head .marker { color: var(--ink); font-weight: 600; }
+    .section-head .label { color: var(--muted); }
+    .section-head::after {
+      content: ""; flex: 1; height: 0; border-top: 1px dashed var(--dash);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--dash);
+      align-items: baseline;
+    }
+    .row:last-child { border-bottom: 1px solid var(--line); }
+    .row .idx {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+    }
+    .row .name {
+      font-size: 14px; font-weight: 500;
+    }
+    .row .name small {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin-top: 4px;
+    }
+    .row .meta {
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .ascii-rule {
+      display: block;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin: 32px 0 16px;
+      font-size: 12px;
+      text-align: center;
+      user-select: none;
+    }
+
+    .footer {
+      margin-top: 48px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .footer a { color: var(--ink); border-bottom: 1px dashed var(--dash); padding-bottom: 1px; }
+    .footer a:hover { border-style: solid; }
+
+    @media (max-width: 600px) {
+      main { padding: 36px 16px 48px; }
+      .row { grid-template-columns: 1fr; gap: 4px; }
+      .row .idx, .row .meta { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="badge">Mockup 4 · The Ledger</div>
+
+  <main>
+
+    <div class="title-frame">
+      <div class="name">jewan/notes</div>
+      <div class="ver">v1.3 · 2026-05-24</div>
+    </div>
+
+    <div class="preamble">
+      <div class="label">// preamble</div>
+      <p>공부한 흔적을 글로 남기는 공간. 실시간 메모는 따로 두고, 공개하는 글은 구조를 다시 잡아 올립니다. 현재 Android(zipkr)와 Backend 두 축으로 정리합니다.</p>
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="marker">[01]</span>
+        <span class="label">Notes</span>
+      </div>
+      <div class="row">
+        <div class="idx">N-01</div>
+        <div class="name">
+          <a href="/study/zipkr/">zipkr — 안드로이드를 끝까지 해부하기</a>
+          <small>앱 진입점부터 Compose, ViewModel, Repository, Hilt, WebView, 빌드·운영까지 한 프로젝트를 분해해서 배우는 학습 팩.</small>
+        </div>
+        <div class="meta">PDF 51p · 05-06</div>
+      </div>
+      <div class="row">
+        <div class="idx">N-02</div>
+        <div class="name">
+          <a href="/study/backend-learning-roadmap/">AI 백엔드가 흔들릴 때</a>
+          <small>트랜잭션, SQL, 외부 I/O, 비동기, Redis, 관측성 중심 운영 기준 정리.</small>
+        </div>
+        <div class="meta">Essay · 05-12</div>
+      </div>
+    </section>
+
+    <pre class="ascii-rule">- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</pre>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="marker">[02]</span>
+        <span class="label">Pages</span>
+      </div>
+      <div class="row">
+        <div class="idx">P-01</div>
+        <div class="name"><a href="/study/">Study Notes</a> <small>학습 노트 인덱스.</small></div>
+        <div class="meta">/study</div>
+      </div>
+      <div class="row">
+        <div class="idx">P-02</div>
+        <div class="name"><a href="/inkcat/">InkCat</a> <small>사업체 공식 페이지.</small></div>
+        <div class="meta">/inkcat</div>
+      </div>
+      <div class="row">
+        <div class="idx">P-03</div>
+        <div class="name"><a href="/privacy/">Privacy</a> <small>운영 중인 앱들의 개인정보 처리방침.</small></div>
+        <div class="meta">/privacy</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>jewan/notes · static · github pages</span>
+      <a href="https://github.com/jewan100">github.com/jewan100</a>
+    </footer>
+
+  </main>
+</body>
+</html>
